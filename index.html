@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyroo X Code - Official</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --bg-color: #080808;
+            --card-color: #121212;
+            --text-color: #ffffff;
+            --accent-color: #00d2ff;
+            --gradient-main: linear-gradient(135deg, #00d2ff, #9d50bb);
+            --gradient-ig: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            --accent-wa: #25D366;
+            --gray-text: #888888;
+            --border-color: #222222;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 260px 1fr 320px;
+            width: 100%;
+            max-width: 1250px;
+            min-height: 100vh;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            padding: 25px;
+            border-right: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo-combined {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 45px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-box {
+            width: 42px; height: 42px;
+            background: var(--gradient-main);
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: 900; font-size: 22px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        .logo-text { font-weight: 800; font-size: 19px; }
+        .x-accent {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: italic; font-size: 26px;
+        }
+
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar li {
+            padding: 14px 18px;
+            font-size: 17px;
+            cursor: pointer;
+            border-radius: 12px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+            display: flex; align-items: center; gap: 15px;
+            color: var(--gray-text);
+        }
+
+        .sidebar li:hover, .sidebar li.active { background: #1a1a1a; color: var(--accent-color); }
+        .sidebar li.active { color: white; font-weight: bold; border-right: 3px solid var(--accent-color); }
+
+        /* --- PAGE SYSTEM --- */
+        .page-content {
+            display: none;
+            padding: 25px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- CHAT COMPONENTS --- */
+        .chat-input-container {
+            background: var(--card-color);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            display: none; 
+            gap: 10px; align-items: center;
+        }
+
+        .chat-input-container input {
+            flex: 1; background: #1a1a1a; border: 1px solid #333;
+            padding: 12px; border-radius: 25px; color: white; outline: none;
+        }
+
+        .btn-send {
+            background: var(--gradient-main); border: none;
+            width: 40px; height: 40px; border-radius: 50%;
+            color: white; cursor: pointer;
+        }
+
+        .post-card {
+            background: var(--card-color);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .avatar { width: 38px; height: 38px; border-radius: 50%; background: #252525; }
+
+        /* --- OWNER PROFILE --- */
+        .owner-card {
+            background: #111; border-radius: 25px;
+            padding-bottom: 30px; border: 1px solid #333;
+            overflow: hidden; position: relative;
+        }
+
+        .profile-header-bg { height: 100px; background: var(--gradient-main); opacity: 0.2; }
+        
+        .owner-avatar-glow {
+            width: 100px; height: 100px; margin: -50px auto 0;
+            padding: 4px; background: var(--gradient-main);
+            border-radius: 50%; box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            position: relative;
+        }
+
+        .owner-badge {
+            position: absolute; bottom: 0; right: 0;
+            background: #ffd700; color: #000;
+            width: 28px; height: 28px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 12px; border: 3px solid #111;
+        }
+
+        .owner-label {
+            background: rgba(255, 215, 0, 0.1); color: #ffd700;
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: bold; border: 1px solid #ffd700;
+            display: inline-block; margin-top: 10px;
+        }
+
+        /* --- FLOATING SOCIAL --- */
+        .floating-nav {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%); display: flex; gap: 20px; z-index: 1000;
+        }
+
+        .social-btn {
+            width: 55px; height: 55px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            text-decoration: none; color: white; font-weight: 900;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: 0.3s;
+        }
+
+        .btn-ig { background: var(--gradient-ig); }
+        .btn-wa { background: var(--accent-wa); }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo-combined">
+                <div class="logo-box">C</div>
+                <div class="logo-text">Cyroo <span class="x-accent">X</span> Code</div>
+            </div>
+            <ul>
+                <li class="nav-item active" onclick="changePage('home', this)"><i class="fas fa-house"></i> Beranda</li>
+                <li class="nav-item" onclick="changePage('trending', this)"><i class="fas fa-bolt"></i> Tren</li>
+                <li class="nav-item" onclick="changePage('projek', this)"><i class="fas fa-terminal"></i> Projek</li>
+                <li class="nav-item" onclick="changePage('profil', this)"><i class="fas fa-user"></i> Profil</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Beranda -->
+            <div id="home" class="page-content active">
+                <h2 style="margin-top:0;">Global Chat 🌍</h2>
+                
+                <!-- Chat Input (Hanya untuk Owner) -->
+                <div id="ownerChatInput" class="chat-input-container">
+                    <div class="avatar" style="border: 2px solid var(--accent-color); background: #333;"></div>
+                    <input type="text" id="chatInput" placeholder="Kirim pesan owner...">
+                    <button onclick="postChat()" class="btn-send"><i class="fas fa-paper-plane"></i></button>
+                </div>
+
+                <div id="chatFeed">
+                    <div class="post-card">
+                        <div style="padding:15px; display:flex; align-items:center; gap:10px;">
+                            <div class="avatar" style="background:var(--gradient-main)"></div>
+                            <strong>cyroo_Dev <i class="fas fa-crown" style="color:gold"></i></strong>
+                        </div>
+                        <div style="padding:0 15px 15px 15px;">Selamat datang di Cyroo X Code! Nama sudah diperbaiki total.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tren -->
+            <div id="trending" class="page-content">
+                <h2>Tren Cyroo Tech</h2>
+                <div style="background:#151515; padding:40px; border-radius:20px; text-align:center;">
+                    <i class="fas fa-bolt" style="font-size:40px; color:yellow;"></i>
+                    <p>Sistem Cyroo sedang memuat data terbaru...</p>
+                </div>
+            </div>
+
+            <!-- Projek -->
+            <div id="projek" class="page-content">
+                <h2>Repository Cyroo</h2>
+                <div class="post-card" style="padding:20px;">
+                    <h4><i class="fas fa-folder"></i> Cyroo-Core-V1</h4>
+                    <p style="color:var(--gray-text);">Sistem navigasi resmi cyroo_Dev.</p>
+                </div>
+            </div>
+
+            <!-- Profil (Password: 123) -->
+            <div id="profil" class="page-content">
+                <div id="login-section" style="text-align: center; padding-top: 50px;">
+                    <i class="fas fa-lock" style="font-size: 50px; color: #444; margin-bottom: 20px;"></i>
+                    <h3>Owner Login</h3>
+                    <input type="password" id="passInput" placeholder="Password (123)" 
+                           style="padding:10px; border-radius:10px; border:1px solid #333; background:#1a1a1a; color:white; text-align:center;">
+                    <br><br>
+                    <button onclick="checkOwner()" style="background:var(--gradient-main); color:white; border:none; padding:10px 30px; border-radius:20px; cursor:pointer; font-weight:bold;">Unlock</button>
+                    <p id="error-msg" style="color:red; display:none; margin-top:10px;">Akses Ditolak!</p>
+                </div>
+
+                <div id="owner-page" style="display: none;">
+                    <div class="owner-card">
+                        <div class="profile-header-bg"></div>
+                        <div class="owner-avatar-glow">
+                            <div class="avatar" style="width:100px; height:100px; border: 4px solid #111;"></div>
+                            <div class="owner-badge"><i class="fas fa-crown"></i></div>
+                        </div>
+                        <div style="text-align:center; margin-top:15px;">
+                            <h2 style="margin:0;">cyroo_Dev <i class="fas fa-check-circle" style="color:var(--accent-color);"></i></h2>
+                            <span class="owner-label">OWNER & FOUNDER</span>
+                            <p style="color:var(--gray-text); padding:10px 20px;">Pemilik sah <b>Cyroo X Code</b>.</p>
+                            <button onclick="logoutOwner()" style="background:none; border:1px solid #444; color:#666; padding:5px 15px; border-radius:20px; cursor:pointer;">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Right Bar -->
+        <aside class="right-bar">
+            <h3 style="font-size: 14px; color: var(--gray-text); text-transform: uppercase;">Status</h3>
+            <p style="font-size: 13px;">cyroo_Dev Online <i class="fas fa-circle" style="color: #00ff00; font-size: 8px;"></i></p>
+        </aside>
+    </div>
+
+    <!-- Floating Social -->
+    <div class="floating-nav">
+        <a href="#" class="social-btn btn-ig">IG</a>
+        <a href="#" class="social-btn btn-wa">WA</a>
+    </div>
+
+    <script>
+        let isOwner = false;
+
+        function changePage(pageId, element) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function postChat() {
+            const input = document.getElementById('chatInput');
+            const feed = document.getElementById('chatFeed');
+            if (input.value.trim() === "") return;
+            const chat = `<div class="post-card" style="animation: fadeIn 0.3s ease;">
+                <div style="padding:15px; display:flex; align-items:center; gap:10px;">
+                    <div class="avatar" style="border:1px solid var(--accent-color)"></div>
+                    <strong>cyroo_Dev <i class="fas fa-crown" style="color:gold; font-size:10px;"></i></strong>
+                </div>
+                <div style="padding:0 15px 15px 15px;">${input.value}</div>
+            </div>`;
+            feed.insertAdjacentHTML('afterbegin', chat);
+            input.value = "";
+        }
+
+        function checkOwner() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === "123") {
+                isOwner = true;
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('owner-page').style.display = 'block';
+                document.getElementById('ownerChatInput').style.display = 'flex'; 
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function logoutOwner() {
+            isOwner = false;
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('owner-page').style.display = 'none';
+            document.getElementById('ownerChatInput').style.display = 'none'; 
+            document.getElementById('passInput').value = "";
+        }
+    </script>
+
+</body>
+</html>
